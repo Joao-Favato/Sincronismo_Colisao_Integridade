@@ -1,0 +1,101 @@
+direction: right
+
+title: {
+  label: "Máquina de Estados v3 - Sincronismo, Colisão e Integridade"
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+}
+
+KL25Z_1: "KL25Z 1 (Inicia Transmitindo)" {
+  start: "" {
+    shape: circle
+    width: 18
+    style.fill: "#000000"
+  }
+
+  idle: "IDLE\n(LED Branco)" {
+    shape: oval
+  }
+
+  tx: "TRANSMITINDO (TX)\n(LED Verde)\nTimer = 5s" {
+    shape: oval
+  }
+
+  rx: "RECEBENDO (RX)\n(LED Vermelho)\nTimer = 5s" {
+    shape: oval
+  }
+
+  col: "COLISÃO DETECTADA\n(LED Azul)" {
+    shape: oval
+    style.stroke-dash: 3
+  }
+
+  int_ok: "INTEGRIDADE OK\n(LED Ciano)" {
+    shape: oval
+  }
+
+  int_err: "FALHA INTEGRIDADE\n(LED Magenta)" {
+    shape: oval
+    style.stroke-dash: 3
+  }
+
+  start -> idle: "Power On / Reset"
+  idle -> tx: "Botão pressionado\n(Habilita TX / Inicia Timer 5s)"
+  tx -> tx: "Caractere enviado +\n[canal livre após byte]\n(Timer < 5s)"
+  tx -> col: "Colisão detectada\n[canal ocupado / sinal após byte]"
+  tx -> rx: "Timer == 5s\n(Desabilita TX / Habilita RX)"
+  rx -> tx: "Timer == 5s +\n[canal livre]\n(Desabilita RX / Habilita TX)"
+  rx -> col: "Colisão detectada\n[canal ocupado ao tentar TX]"
+  rx -> int_ok: "Mensagem recebida +\n[tamanho e hash/chk válidos]"
+  rx -> int_err: "Mensagem incompleta ou\n[tamanho / hash inválido]"
+  int_ok -> rx: "Aceita mensagem e\ncontinua em RX"
+  int_err -> rx: "Descarta mensagem e\ncontinua em RX"
+}
+
+KL25Z_2: "KL25Z 2 (Inicia Recebendo)" {
+  start: "" {
+    shape: circle
+    width: 18
+    style.fill: "#000000"
+  }
+
+  idle: "IDLE\n(LED Branco)" {
+    shape: oval
+  }
+
+  rx: "RECEBENDO (RX)\n(LED Vermelho)\nTimer = 5s" {
+    shape: oval
+  }
+
+  tx: "TRANSMITINDO (TX)\n(LED Verde)\nTimer = 5s" {
+    shape: oval
+  }
+
+  col: "COLISÃO DETECTADA\n(LED Azul)" {
+    shape: oval
+    style.stroke-dash: 3
+  }
+
+  int_ok: "INTEGRIDADE OK\n(LED Ciano)" {
+    shape: oval
+  }
+
+  int_err: "FALHA INTEGRIDADE\n(LED Magenta)" {
+    shape: oval
+    style.stroke-dash: 3
+  }
+
+  start -> idle: "Power On / Reset"
+  idle -> rx: "Botão pressionado\n(Habilita RX / Inicia Timer 5s)"
+  rx -> tx: "Timer == 5s +\n[canal livre]\n(Desabilita RX / Habilita TX)"
+  rx -> col: "Colisão detectada\n[canal ocupado ao tentar TX]"
+  tx -> tx: "Caractere enviado +\n[canal livre após byte]\n(Timer < 5s)"
+  tx -> col: "Colisão detectada\n[canal ocupado / sinal após byte]"
+  tx -> rx: "Timer == 5s\n(Desabilita TX / Habilita RX)"
+  rx -> int_ok: "Mensagem recebida +\n[tamanho e hash/chk válidos]"
+  rx -> int_err: "Mensagem incompleta ou\n[tamanho / hash inválido]"
+  int_ok -> rx: "Aceita mensagem e\ncontinua em RX"
+  int_err -> rx: "Descarta mensagem e\ncontinua em RX"
+}

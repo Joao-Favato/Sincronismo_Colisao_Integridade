@@ -1,0 +1,59 @@
+direction: right
+
+title: {
+  label: "Máquina de Estados - Sincronismo por Botão"
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+}
+
+KL25Z_1: "KL25Z 1 (Inicia Transmitindo)" {
+  start: "" {
+    shape: circle
+    width: 18
+    style.fill: "#000000"
+  }
+
+  idle: "IDLE\n(LED Branco)" {
+    shape: oval
+  }
+
+  tx: "TRANSMITINDO (TX)\n(LED Verde)\nTimer = 5s" {
+    shape: oval
+  }
+
+  rx: "RECEBENDO (RX)\n(LED Vermelho)\nTimer = 5s" {
+    shape: oval
+  }
+
+  start -> idle: "Power On / Reset"
+  idle -> tx: "Botão pressionado\n(Habilita TX / Inicia Timer 5s)"
+  tx -> rx: "Timer == 5s\n(Desabilita TX / Habilita RX)"
+  rx -> tx: "Timer == 5s\n(Desabilita RX / Habilita TX)"
+}
+
+KL25Z_2: "KL25Z 2 (Inicia Recebendo)" {
+  start: "" {
+    shape: circle
+    width: 18
+    style.fill: "#000000"
+  }
+
+  idle: "IDLE\n(LED Branco)" {
+    shape: oval
+  }
+
+  rx: "RECEBENDO (RX)\n(LED Vermelho)\nTimer = 5s" {
+    shape: oval
+  }
+
+  tx: "TRANSMITINDO (TX)\n(LED Verde)\nTimer = 5s" {
+    shape: oval
+  }
+
+  start -> idle: "Power On / Reset"
+  idle -> rx: "Botão pressionado\n(Habilita RX / Inicia Timer 5s)"
+  rx -> tx: "Timer == 5s\n(Desabilita RX / Habilita TX)"
+  tx -> rx: "Timer == 5s\n(Desabilita TX / Habilita RX)"
+}
