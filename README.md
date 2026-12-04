@@ -60,3 +60,13 @@ Pós-condição: O LED da placa receptora deve ficar ciano no primeiro momento, 
 ## Diagrama de verificação de integridade
 
 <img width = "800" height = "450" alt = "Diagrama" src = "docs\diagramas\integridade\d2_integridade.png" />
+
+# Etapa 2: Desenvolvimento orientado a testes
+## 2.1 Sincronismo por botão - Testes
+
+A pré-condição e as etapas foram definidas na Etapa 1: Modelagem e Planejamento de testes e, como não houveram alterações, não serão redefinidas nesta etapa.
+
+Pós condição: Depois de ligar ambos os microcontroladores, eles acenderam na cor branca até que o botão fosse pressionado. Uma vez pressionado, uma placa assumiu a função de Tx (verde) e a outra a função de Rx (vermelho), havendo a troca de funções de 5 em 5 segundos.
+
+<div align="center">
+<video src="docs/evidencias/sincronizacao/Evidencia_Colisao.mp4" controls width="40%"></video>

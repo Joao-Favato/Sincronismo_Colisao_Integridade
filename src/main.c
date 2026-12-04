@@ -268,8 +268,8 @@ static void transmitir_dados(void)
 
     if (DEVICE_ID == PLACA_A) {
         mensagem = "A:TX\n";
-    } else {
-        mensagem = "B:TX\n";
+	} else {
+		mensagem = "B:TX\n";
     }
 
     for (int i = 0; mensagem[i] != '\0'; i++) {
