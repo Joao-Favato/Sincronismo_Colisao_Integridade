@@ -107,3 +107,51 @@ Pós condição: O programa consegiu, com sucesso, identificar colisões e as mo
 
 Vídeo da evidência disponível em: *docs\evidencias\colisao\Evidencia_colisao*
 <div align="left">
+
+## 2.3 Verificação de Integridade
+
+### 2.3.1 Teste de regressão - Sincronismo
+
+Antes de verificarmos o funcionamento do programa de verificação de integridade, precisamos garantir que este novo código não sobrescreveu alguma função antiga, neste primeiro caso, a do sincronismo. Embora tenhamos feito uma mudança no sistema de escolha de transmissor/receptor, agora o microcontrolador que assumirá a função de Tx após o pressionamento do botão será sempre o mesmo, isto foi definido através do ID da FRDM-KL25Z, a função de sincronismo deve ser realizada com o mesmo sucesso.
+
+Pré-condição: Garantir que o processo de testes seja rigorosamente o mesmo que fizemos para a tarefa 2.1 (Sincronismo com botão), ou seja, resetar os microcontroladores, com o objetivo de ambas as placas estarem em "Idle", posteriormente pressionar o botão para que o processo de transmissão e recepção de dados se inicie, alternando as funções de 5 em 5 segundos.
+
+Pós condição: A função antiga de sincronismo com botão não foi sobrescrita pela adição da função de verificação de integridade.
+
+
+<div align="center">
+<img width = "550" height = "300" alt = "Vídeo" src = "docs\evidencias\integridade\Evidencia_regressao_sincronismo.gif" />
+
+Vídeo da evidência disponível em: *docs\evidencias\integridade\Evidencia_regressao_sincronismo*
+<div align="left">
+
+### 2.3.2 Teste de regressão - Colisão
+
+Depois de atestar o funcionamento do sincronismo, também foi preciso fazer outro teste de regressão para comprovar que a detecção de colisão continua funcionando na nova versão do código. Não foi feita nenhuma mudança na lógica da detecção de colisão, assim ela continua com os mesmos parâmetros de anteriormente.
+
+Pré-condição: O processo de testes deve ser como o descrito em 1.2, fazendo as ligações de maneira correta e sincronização das placas pelo botão. Quando as placas entram em colisão, ambas acendem o led azul
+
+Pós condição: A placa identificou corretamente a colisão, acendendo o led azul das duas placas.
+
+**OBSERVAÇÃO:** Para o vídeo abaixo (evidência), tivemos que inicializar cada placa em momentos diferentes (forçando uma colisão), pois em tentativas de gravação anteriores não havia colisão alguma, mesmo deixando as placas ligados por diversos minutos.
+
+<div align="center">
+<img width = "550" height = "300" alt = "Vídeo" src = "docs\evidencias\integridade\Evidencia_regressao_colisao.gif" />
+
+Vídeo da evidência disponível em: *docs\evidencias\integridade\Evidencia_regressao_colisao*
+<div align="left">
+
+
+
+
+### 2.3.3 Verificação de integridade - Testes
+
+A pré condição foi cumprida conforme descrito no planejamento de testes, mas ao realizar as etapas usamos uma abordagem um pouco diferente. Em vez apenas dois pacotes, deixando o led ciano por alguns segundos e magentas no restante, utilizamos a função "enviar_pacote", que vai alternando entre pacotes corretos e errados durante um ciclo do receptor para alterar a cor do led e exemplificar o funcionamento do mecanismo de detecção.
+
+Pós condição: As placas agiram de forma sincronizada, sem detecção de colisão. Pôde-se ver que quando uma placa estava no modo transmissor, sua cor ficava verde, e quando ela estava no modo receptora ficava com o led vermelho por um instante, indicando a mudança do estado, e a partir daí passava a alternar entre ciano e magenta, o que indica que o o código está verificando a integridade adequadamente e mudando a cor dos leds para ilustrar isso.
+
+<div align="center">
+<img width = "550" height = "300" alt = "Video" src = "docs\evidencias\integridade\Evidencia_integridade.gif" />
+
+Vídeo da evidência disponível em: *docs\evidencias\integridade\Evidencia_integridade*
+<div align="left">
